@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Лизуши❤️</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8d7e8, #d4e6f1);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 2rem 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 600px;
+            margin: 20px;
+        }
+        h1 {
+            color: #d43f7a;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .heart {
+            font-size: 5rem;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            35% { transform: scale(1.2); }
+            45% { transform: scale(1.1); }
+            55% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        p {
+            font-size: 1.3rem;
+            color: #333;
+            line-height: 1.6;
+        }
+        .forgive-btn {
+            background: #ff6b8b;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255,107,139,0.4);
+        }
+        .forgive-btn:hover {
+            background: #ff4d6d;
+            transform: scale(1.05);
+        }
+        .forgive-btn:active {
+            transform: scale(0.95);
+        }
+        .hidden-message {
+            display: none;
+            margin-top: 30px;
+            font-size: 2rem;
+            color: #d43f7a;
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .code-snippet {
+            background: #2d2d2d;
+            color: #b5e853;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            text-align: left;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="heart">❤️</div>
+        <h1>Прости меня пожалуйста котеночек ты мой любимый❤️❤️</h1>
+        <p>Я был неправ и очень сожалею о том, что сделал. Ты для меня самый близкий человек, и мне невыносимо думать, что я тебя расстроил или сделал больно.. Я тебя люблю очень сильно заечка ты моя и буду всегда рядом с тобой!❤️</p>
+        
+        <!-- Программистский юмор -->
+        <div class="code-snippet">
+            &gt; if (you.forgiveMe()) { <br>
+            &nbsp;&nbsp;&nbsp;&nbsp;myHeart.repair(); <br>
+            &nbsp;&nbsp;&nbsp;&nbsp;happiness.forever(); <br>
+            &gt; } else { <br>
+            &nbsp;&nbsp;&nbsp;&nbsp;while(true) { <br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log("I'll try again"); <br>
+            &nbsp;&nbsp;&nbsp;&nbsp;} <br>
+            &gt; }
+        </div>
+        
+        <button class="forgive-btn" onclick="showForgiveness()">Простишь?</button>
+        
+        <div id="hiddenMessage" class="hidden-message">
+            🎉 Спасибо! Ты самое лучшее, что есть в моей жизни! МЫ СЧАСТЛИВЫ С ТОБОЙ ЛИЗУШАААА❤️🎉<br>
+            <span style="font-size: 1.5rem;">Давай всё исправим? пожалуйста... ❤️</span>
+        </div>
+    </div>
+
+    <script>
+        function showForgiveness() {
+            document.getElementById('hiddenMessage').style.display = 'block';
+            // Добавим ещё немного магии
+            createHearts();
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '100%';
+                    heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+                    heart.style.opacity = 0.8;
+                    heart.style.animation = 'fadeIn 1s, floatUp 3s linear';
+                    heart.style.pointerEvents = 'none';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Добавим ключевые кадры для анимации всплытия
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes floatUp {
+                from { transform: translateY(0); opacity: 0.8; }
+                to { transform: translateY(-100vh); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
